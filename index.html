@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MEDISYNC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <img src="https://media.discordapp.net/attachments/927778135573921892/1460145869960773735/image.png?ex=69687d4f&is=69672bcf&hm=1e56fed69eb0d40989ec3f568015f3f38457ea5c56ec793fddaf56f1430c7b4c&=&format=webp&quality=lossless&width=522&height=440" class="header-logo" alt="MediSync Logo">
+  <h1>MEDISYNC</h1>
+  <p>High Care · Low Friction Healthcare</p>
+</header>
+
+<!-- AUTH -->
+<section id="auth" class="card page">
+  <h2>Login / Signup</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <input id="name" placeholder="Full Name (Signup only)">
+  <input id="guardian" placeholder="Guardian Emergency Number">
+  <button onclick="signup()">Signup</button>
+  <button onclick="login()">Login</button>
+</section>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="hidden">
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('appointments')">Appointments</button>
+  <button onclick="show('symptom')">Symptoms</button>
+  <button onclick="show('medicine')">Medicines</button>
+  <button onclick="show('prescriptions')">Prescriptions</button>
+  <button onclick="show('emergency')">Emergency</button>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page card hidden">
+  <h2 class="portal-title">Patient Portal</h2>
+  <p id="welcomeMsg" class="portal-text"></p>
+  <p class="portal-status">You are securely logged in</p>
+
+  <div class="portal-grid">
+    <button onclick="show('appointments')">Doctor Appointments</button>
+    <button onclick="show('symptom')">AI Symptom Checker</button>
+    <button onclick="show('medicine')">Medicine Reminders</button>
+    <button onclick="show('prescriptions')">Prescription Locker</button>
+  </div>
+</section>
+
+<!-- APPOINTMENTS -->
+<section id="appointments" class="page card hidden">
+  <h2>Doctor Appointments</h2>
+  <select id="doctor">
+    <option>Select Doctor</option>
+    <option>Dr. Sharma – General Physician</option>
+    <option>Dr. Mehta – Cardiologist</option>
+    <option>Dr. Rao – Neurologist</option>
+    <option>Dr. Khan – Orthopedic</option>
+  </select>
+  <input id="appDate" type="date">
+  <input id="appTime" type="time">
+  <input id="appReason" placeholder="Reason for Visit">
+  <button onclick="bookAppointment()">Book Appointment</button>
+  <ul id="appointmentList"></ul>
+</section>
+
+<!-- SYMPTOMS -->
+<section id="symptom" class="page card hidden">
+  <h2>AI Symptom Checker</h2>
+  <textarea id="symptomInput" placeholder="Describe symptoms"></textarea>
+  <button onclick="analyzeSymptoms()">Analyze</button>
+  <p id="symptomResult"></p>
+</section>
+
+<!-- MEDICINE -->
+<section id="medicine" class="page card hidden">
+  <h2>Medicine Reminders</h2>
+  <input id="medName" placeholder="Medicine Name">
+  <input id="medTime" type="time">
+  <input id="medDays" type="number" placeholder="Number of days">
+  <button onclick="addReminder()">Add Reminder</button>
+  <ul id="reminderList"></ul>
+</section>
+
+<!-- PRESCRIPTIONS -->
+<section id="prescriptions" class="page card hidden">
+  <h2>Prescription Locker</h2>
+  <textarea id="prescriptionText"></textarea>
+  <button onclick="savePrescription()">Save</button>
+  <ul id="prescriptionList"></ul>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency" class="page card hidden">
+  <h2>Emergency Support</h2>
+  <ul class="emergency-list">
+    <li>🚑 Ambulance: <strong>108</strong></li>
+    <li>🚓 Police: <strong>100</strong></li>
+    <li>🔥 Fire: <strong>101</strong></li>
+    <li>👨‍👩‍👧 Guardian: <strong><span id="guardianNo"></span></strong></li>
+  </ul>
+  <button class="danger" onclick="sendAlert()">Send Emergency Alert</button>
+  <p id="alertMsg"></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
